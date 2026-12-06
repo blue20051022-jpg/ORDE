@@ -1,984 +1,983 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-    <link rel="apple-touch-icon" href="IMG_6925.png">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>日系代購手帳 | 買物紀錄</title>
-    <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts: Noto Sans TC (黑體) & Noto Serif TC (文青明體) -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <!-- 引入 Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                        serif: ['"Noto Serif TC"', 'serif'],
-                    },
-                    colors: {
-                        washi: {
-                            50: '#FAF8F5',  /* 溫潤米白和紙底色 */
-                            100: '#F4EFE6', /* 淺卡其紙張色 */
-                            200: '#E8E0D2', /* 柔和邊框線條 */
-                            300: '#D5C9B6',
-                            800: '#4A443C', /* 濃茶深灰文字 */
-                            900: '#2E2A25', /* 墨黑標題 */
-                        },
-                        matcha: {
-                            50: '#F2F5F0',
-                            100: '#E2E9DE',
-                            500: '#6B8064', /* 抹茶綠主色 */
-                            600: '#566950',
-                            700: '#43523E',
-                        },
-                        terracotta: {
-                            50: '#FAF1EE',
-                            100: '#F3DFD8',
-                            500: '#C86D51', /* 赤陶暖橘強調色 */
-                            600: '#B05A40',
-                        },
-                        ochre: {
-                            50: '#FBF6EC',
-                            100: '#F5E9D0',
-                            600: '#B58938', /* 芥末黃/山吹色 */
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* 日系和紙微細點狀質感背景 */
-        body {
-            background-color: #FAF8F5;
-            background-image: radial-gradient(#E5DDD0 0.75px, transparent 0.75px);
-            background-size: 20px 20px;
-            color: #4A443C;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* 自訂捲軸 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F5;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D5C9B6;
-            border-radius: 9999px;
-        }
-        .fade-in {
-            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* 手帳紙膠帶裝飾效果 */
-        .washi-tape {
-            background-color: rgba(213, 201, 182, 0.45);
-            backdrop-filter: blur(2px);
-        }
-    </style>
+<link rel="apple-touch-icon" href="IMG_6925.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日系代購手帳 | 買物紀錄</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['"Noto Sans TC"', 'sans-serif'], serif: ['"Noto Serif TC"', 'serif'] },
+      colors: {
+        washi: { 50: '#FAF8F5', 100: '#F4EFE6', 200: '#E8E0D2', 300: '#D5C9B6', 800: '#4A443C', 900: '#2E2A25' },
+        matcha: { 50: '#F2F5F0', 100: '#E2E9DE', 500: '#6B8064', 600: '#566950', 700: '#43523E' },
+        terracotta: { 50: '#FAF1EE', 100: '#F3DFD8', 500: '#C86D51', 600: '#B05A40' },
+        ochre: { 50: '#FBF6EC', 100: '#F5E9D0', 600: '#B58938' }
+      }
+    }
+  }
+}
+</script>
+<style>
+body { background-color: #FAF8F5; background-image: radial-gradient(#E5DDD0 0.75px, transparent 0.75px); background-size: 20px 20px; color: #4A443C; -webkit-tap-highlight-color: transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #D5C9B6; border-radius: 9999px; }
+.fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.washi-tape { background-color: rgba(213, 201, 182, 0.45); backdrop-filter: blur(2px); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-matcha-100 selection:text-matcha-700">
 
-    <!-- 頂部導覽列 (日系簡約留白設計) -->
-    <header class="bg-[#FAF8F5]/90 backdrop-blur-md border-b border-washi-200 sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-matcha-500 text-[#FAF8F5] flex items-center justify-center shadow-sm border border-matcha-600/20">
-                    <i data-lucide="notebook-pen" class="w-5 h-5 stroke-[1.75]"></i>
-                </div>
-                <div>
-                    <div class="flex items-baseline gap-2">
-                        <h1 class="font-serif font-bold text-lg sm:text-xl text-washi-900 tracking-wider">買物手帳</h1>
-                        <span class="text-[11px] font-serif text-matcha-600 tracking-widest hidden sm:inline">KAIMONO NOTE</span>
-                    </div>
-                    <p class="text-xs text-washi-800/70 hidden sm:block tracking-wide">記錄每一份跨越海洋的心意與期待</p>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-2.5">
-                <button onclick="exportToCSV()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-washi-800 bg-white/80 hover:bg-washi-100 border border-washi-200 rounded-full transition" title="匯出 Excel / CSV 報表">
-                    <i data-lucide="download" class="w-3.5 h-3.5 text-matcha-600"></i>
-                    <span class="hidden sm:inline">匯出清單</span>
-                </button>
-                <button onclick="openModal()" class="flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition active:scale-95">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>記一筆</span>
-                </button>
-            </div>
-        </div>
-    </header>
+<header class="bg-[#FAF8F5]/90 backdrop-blur-md border-b border-washi-200 sticky top-0 z-30">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-matcha-500 text-[#FAF8F5] flex items-center justify-center shadow-sm border border-matcha-600/20">
+<i data-lucide="notebook-pen" class="w-5 h-5 stroke-[1.75]"></i>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<h1 class="font-serif font-bold text-lg sm:text-xl text-washi-900 tracking-wider">買物手帳</h1>
+<span class="text-[11px] font-serif text-matcha-600 tracking-widest hidden sm:inline">KAIMONO NOTE</span>
+</div>
+<p class="text-xs text-washi-800/70 hidden sm:block tracking-wide">記錄每一份跨越海洋的心意與期待</p>
+</div>
+</div>
+<div class="flex items-center gap-2.5">
+<button onclick="exportToCSV()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-washi-800 bg-white/80 hover:bg-washi-100 border border-washi-200 rounded-full transition" title="匯出 Excel / CSV 報表">
+<i data-lucide="download" class="w-3.5 h-3.5 text-matcha-600"></i>
+<span class="hidden sm:inline">匯出清單</span>
+</button>
+<button onclick="openModal()" class="flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition active:scale-95">
+<i data-lucide="plus" class="w-4 h-4"></i>
+<span>記一筆</span>
+</button>
+</div>
+</div>
+</header>
 
-    <!-- 主內容區 -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 space-y-7">
+<main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 space-y-7">
 
-        <!-- 數據總覽卡片 (手帳方格質感) -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
-                <div class="flex items-center justify-between text-washi-800/70 mb-2">
-                    <span class="text-xs tracking-wider">待收貨包裹</span>
-                    <i data-lucide="package" class="w-4 h-4 text-matcha-500 stroke-[1.75]"></i>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                    <span id="stat-pending-count" class="font-serif text-2xl sm:text-3xl font-bold text-washi-900">0</span>
-                    <span class="text-xs text-washi-800/60">件</span>
-                </div>
-            </div>
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+<div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
+<div class="flex items-center justify-between text-washi-800/70 mb-2">
+<span class="text-xs tracking-wider">待收貨包裹</span>
+<i data-lucide="package" class="w-4 h-4 text-matcha-500 stroke-[1.75]"></i>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span id="stat-pending-count" class="font-serif text-2xl sm:text-3xl font-bold text-washi-900">0</span>
+<span class="text-xs text-washi-800/60">件</span>
+</div>
+</div>
+<div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
+<div class="flex items-center justify-between text-washi-800/70 mb-2">
+<span class="text-xs tracking-wider">7日內即將抵達</span>
+<i data-lucide="calendar-heart" class="w-4 h-4 text-terracotta-500 stroke-[1.75]"></i>
+</div>
+<div class="flex items-baseline gap-1.5">
+<span id="stat-soon-count" class="font-serif text-2xl sm:text-3xl font-bold text-terracotta-500">0</span>
+<span class="text-xs text-washi-800/60">件</span>
+</div>
+</div>
+<div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
+<div class="flex items-center justify-between text-washi-800/70 mb-2">
+<span class="text-xs tracking-wider">未到貨金額</span>
+<i data-lucide="coins" class="w-4 h-4 text-ochre-600 stroke-[1.75]"></i>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-xs text-washi-800/60 font-serif">NT$</span>
+<span id="stat-pending-amount" class="font-serif text-xl sm:text-2xl font-bold text-washi-900">0</span>
+</div>
+</div>
+<div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
+<div class="flex items-center justify-between text-washi-800/70 mb-2">
+<span class="text-xs tracking-wider">累計買物總額</span>
+<i data-lucide="receipt-text" class="w-4 h-4 text-matcha-600 stroke-[1.75]"></i>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-xs text-washi-800/60 font-serif">NT$</span>
+<span id="stat-total-amount" class="font-serif text-xl sm:text-2xl font-bold text-matcha-600">0</span>
+</div>
+</div>
+</section>
 
-            <div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
-                <div class="flex items-center justify-between text-washi-800/70 mb-2">
-                    <span class="text-xs tracking-wider">7日內即將抵達</span>
-                    <i data-lucide="calendar-heart" class="w-4 h-4 text-terracotta-500 stroke-[1.75]"></i>
-                </div>
-                <div class="flex items-baseline gap-1.5">
-                    <span id="stat-soon-count" class="font-serif text-2xl sm:text-3xl font-bold text-terracotta-500">0</span>
-                    <span class="text-xs text-washi-800/60">件</span>
-                </div>
-            </div>
+<section class="bg-white/80 p-3.5 sm:p-4 rounded-2xl border border-washi-200 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+<div class="flex bg-washi-100/80 p-1 rounded-full overflow-x-auto border border-washi-200/60">
+<button onclick="setFilter('all')" id="tab-all" class="filter-tab active flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap bg-white text-washi-900 shadow-sm">全部紀錄</button>
+<button onclick="setFilter('pending')" id="tab-pending" class="filter-tab flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap text-washi-800/70 hover:text-washi-900">運送途中</button>
+<button onclick="setFilter('arrived')" id="tab-arrived" class="filter-tab flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap text-washi-800/70 hover:text-washi-900">已入手</button>
+</div>
+<div class="flex gap-2">
+<div class="relative flex-1 sm:w-56">
+<i data-lucide="search" class="w-4 h-4 text-washi-800/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input type="text" id="search-input" oninput="renderItems()" placeholder="搜尋好物、店家、群組或備註..." class="w-full pl-9 pr-3 py-1.5 text-sm bg-washi-50 border border-washi-200 rounded-full focus:outline-none focus:ring-2 focus:ring-matcha-500/40 focus:border-matcha-500 placeholder:text-washi-800/40">
+</div>
+<select id="sort-select" onchange="renderItems()" class="px-3.5 py-1.5 text-xs sm:text-sm bg-washi-50 border border-washi-200 rounded-full text-washi-800 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+<option value="date-asc">到貨日：由近到遠</option>
+<option value="date-desc">到貨日：由遠到近</option>
+<option value="price-desc">金額：由高到低</option>
+<option value="created-desc">最新建立</option>
+</select>
+</div>
+</section>
 
-            <div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
-                <div class="flex items-center justify-between text-washi-800/70 mb-2">
-                    <span class="text-xs tracking-wider">未到貨金額</span>
-                    <i data-lucide="coins" class="w-4 h-4 text-ochre-600 stroke-[1.75]"></i>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span class="text-xs text-washi-800/60 font-serif">NT$</span>
-                    <span id="stat-pending-amount" class="font-serif text-xl sm:text-2xl font-bold text-washi-900">0</span>
-                </div>
-            </div>
+<!-- 群組分類列 -->
+<section id="group-section" class="hidden">
+<div class="flex items-center gap-2">
+<i data-lucide="folders" class="w-4 h-4 text-matcha-600 shrink-0 stroke-[1.75]"></i>
+<div id="group-chips" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+</div>
+</section>
 
-            <div class="bg-white/90 p-4 sm:p-5 rounded-2xl border border-washi-200 shadow-[0_2px_10px_rgba(74,68,60,0.03)]">
-                <div class="flex items-center justify-between text-washi-800/70 mb-2">
-                    <span class="text-xs tracking-wider">累計買物總額</span>
-                    <i data-lucide="receipt-text" class="w-4 h-4 text-matcha-600 stroke-[1.75]"></i>
-                </div>
-                <div class="flex items-baseline gap-1">
-                    <span class="text-xs text-washi-800/60 font-serif">NT$</span>
-                    <span id="stat-total-amount" class="font-serif text-xl sm:text-2xl font-bold text-matcha-600">0</span>
-                </div>
-            </div>
-        </section>
+<section id="items-container" class="space-y-7"></section>
 
-        <!-- 搜尋、篩選與排序列 -->
-        <section class="bg-white/80 p-3.5 sm:p-4 rounded-2xl border border-washi-200 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
-            <!-- 狀態頁籤 (圓潤膠囊設計) -->
-            <div class="flex bg-washi-100/80 p-1 rounded-full overflow-x-auto border border-washi-200/60">
-                <button onclick="setFilter('all')" id="tab-all" class="filter-tab active flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap bg-white text-washi-900 shadow-sm">
-                    全部紀錄
-                </button>
-                <button onclick="setFilter('pending')" id="tab-pending" class="filter-tab flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap text-washi-800/70 hover:text-washi-900">
-                    運送途中
-                </button>
-                <button onclick="setFilter('arrived')" id="tab-arrived" class="filter-tab flex-1 sm:flex-none px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition whitespace-nowrap text-washi-800/70 hover:text-washi-900">
-                    已入手
-                </button>
-            </div>
+<div id="empty-state" class="hidden bg-white/70 rounded-3xl border border-dashed border-washi-300 p-12 text-center space-y-3">
+<div class="w-14 h-14 bg-washi-100 text-matcha-600 rounded-full flex items-center justify-center mx-auto border border-washi-200">
+<i data-lucide="feather" class="w-6 h-6 stroke-[1.75]"></i>
+</div>
+<h3 class="font-serif text-lg font-bold text-washi-900">手帳裡還沒有紀錄呢</h3>
+<p class="text-sm text-washi-800/70 max-w-sm mx-auto leading-relaxed">點擊右上角的「記一筆」，寫下您心儀的代購好物、金額與預計抵達的日子吧。</p>
+<div class="pt-3">
+<button onclick="openModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition">
+<i data-lucide="plus" class="w-4 h-4"></i>
+寫下第一筆紀錄
+</button>
+</div>
+</div>
+</main>
 
-            <!-- 搜尋與排序 -->
-            <div class="flex gap-2">
-                <div class="relative flex-1 sm:w-56">
-                    <i data-lucide="search" class="w-4 h-4 text-washi-800/50 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="search-input" oninput="renderItems()" placeholder="搜尋好物、店家或備註..." 
-                        class="w-full pl-9 pr-3 py-1.5 text-sm bg-washi-50 border border-washi-200 rounded-full focus:outline-none focus:ring-2 focus:ring-matcha-500/40 focus:border-matcha-500 placeholder:text-washi-800/40">
-                </div>
-                <select id="sort-select" onchange="renderItems()" class="px-3.5 py-1.5 text-xs sm:text-sm bg-washi-50 border border-washi-200 rounded-full text-washi-800 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                    <option value="date-asc">到貨日：由近到遠</option>
-                    <option value="date-desc">到貨日：由遠到近</option>
-                    <option value="price-desc">金額：由高到低</option>
-                    <option value="created-desc">最新建立</option>
-                </select>
-            </div>
-        </section>
+<footer class="py-8 text-center text-xs text-washi-800/50 tracking-wider font-serif">
+<p>買物手帳 · 所有資料皆安心保存於您的瀏覽器本機中</p>
+</footer>
 
-        <!-- 商品清單區 -->
-        <section id="items-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- 動態生成卡片 -->
-        </section>
+<!-- 新增/編輯商品 Modal -->
+<div id="item-modal" class="fixed inset-0 bg-washi-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+<div class="bg-[#FAF8F5] border border-washi-200 rounded-3xl max-w-lg w-full shadow-xl overflow-hidden my-auto fade-in">
+<div class="px-6 py-4 bg-washi-100/70 border-b border-washi-200 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<i data-lucide="pen-line" class="w-4 h-4 text-matcha-600"></i>
+<h2 id="modal-title" class="font-serif text-lg font-bold text-washi-900">新增代購好物</h2>
+</div>
+<button onclick="closeModal()" class="p-1.5 text-washi-800/60 hover:text-washi-900 hover:bg-washi-200/50 rounded-full transition">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
 
-        <!-- 空狀態提示 -->
-        <div id="empty-state" class="hidden bg-white/70 rounded-3xl border border-dashed border-washi-300 p-12 text-center space-y-3">
-            <div class="w-14 h-14 bg-washi-100 text-matcha-600 rounded-full flex items-center justify-center mx-auto border border-washi-200">
-                <i data-lucide="feather" class="w-6 h-6 stroke-[1.75]"></i>
-            </div>
-            <h3 class="font-serif text-lg font-bold text-washi-900">手帳裡還沒有紀錄呢</h3>
-            <p class="text-sm text-washi-800/70 max-w-sm mx-auto leading-relaxed">點擊右上角的「記一筆」，寫下您心儀的代購好物、金額與預計抵達的日子吧。</p>
-            <div class="pt-3">
-                <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    寫下第一筆紀錄
-                </button>
-            </div>
-        </div>
+<form id="item-form" onsubmit="saveItem(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+<input type="hidden" id="item-id">
 
-    </main>
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">商品名稱 <span class="text-terracotta-500">*</span></label>
+<input type="text" id="item-name" required placeholder="例如：京都手作陶器、東京限定文具..." class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40 focus:border-matcha-500">
+</div>
 
-    <!-- 頁尾 -->
-    <footer class="py-8 text-center text-xs text-washi-800/50 tracking-wider font-serif">
-        <p>買物手帳 · 所有資料皆安心保存於您的瀏覽器本機中</p>
-    </footer>
+<!-- 群組 -->
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">代購群組 / 批次 (選填)</label>
+<input type="text" id="item-group" placeholder="例如：12月日本團、聖誕禮物..." maxlength="30" class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40 focus:border-matcha-500">
+<div id="group-quick" class="flex flex-wrap gap-1.5 mt-2"></div>
+</div>
 
-    <!-- 新增/編輯商品 Modal 彈窗 -->
-    <div id="item-modal" class="fixed inset-0 bg-washi-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-[#FAF8F5] border border-washi-200 rounded-3xl max-w-lg w-full shadow-xl overflow-hidden my-auto fade-in">
-            <!-- Modal 標題 -->
-            <div class="px-6 py-4 bg-washi-100/70 border-b border-washi-200 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="pen-line" class="w-4 h-4 text-matcha-600"></i>
-                    <h2 id="modal-title" class="font-serif text-lg font-bold text-washi-900">新增代購好物</h2>
-                </div>
-                <button onclick="closeModal()" class="p-1.5 text-washi-800/60 hover:text-washi-900 hover:bg-washi-200/50 rounded-full transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
+<!-- 多張照片 -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs font-medium text-washi-800 tracking-wide">商品照片 / 截圖留念 (選填)</label>
+<span id="image-count" class="text-[11px] text-washi-800/50"></span>
+</div>
+<label for="item-image-input" class="cursor-pointer bg-white border border-dashed border-washi-300 hover:border-matcha-500 hover:bg-matcha-50/40 rounded-xl p-3.5 text-center transition flex flex-col items-center justify-center gap-1">
+<i data-lucide="images" class="w-5 h-5 text-matcha-600 stroke-[1.75]"></i>
+<span class="text-xs text-washi-800 font-medium">選擇多張相片，或直接貼上截圖</span>
+<span class="text-[11px] text-washi-800/50">自動縮小壓縮，輕巧好保存</span>
+</label>
+<input type="file" id="item-image-input" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)">
+<div id="image-previews" class="flex flex-wrap gap-2.5 mt-3"></div>
+</div>
 
-            <!-- 表單內容 -->
-            <form id="item-form" onsubmit="saveItem(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-                <input type="hidden" id="item-id">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">代購店家 / 買家</label>
+<input type="text" id="item-seller" placeholder="例如：日本連線小舖" class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">購買數量</label>
+<input type="number" id="item-qty" value="1" min="1" oninput="calculateTWD()" class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+</div>
 
-                <!-- 商品名稱 -->
-                <div>
-                    <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">商品名稱 <span class="text-terracotta-500">*</span></label>
-                    <input type="text" id="item-name" required placeholder="例如：京都手作陶器、東京限定文具..."
-                        class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40 focus:border-matcha-500">
-                </div>
+<div class="bg-washi-100/70 p-4 rounded-2xl border border-washi-200 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-serif font-bold text-washi-900 flex items-center gap-1.5">
+<i data-lucide="calculator" class="w-3.5 h-3.5 text-matcha-600"></i> 金額與外幣換算
+</span>
+<span class="text-[11px] text-washi-800/60">可選外幣自動換算，或直填台幣</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<div>
+<label class="block text-[11px] text-washi-800/70 mb-1">幣別</label>
+<select id="item-currency" onchange="handleCurrencyChange()" class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+<option value="TWD">TWD 台幣</option>
+<option value="JPY">JPY 日圓</option>
+<option value="KRW">KRW 韓元</option>
+<option value="USD">USD 美元</option>
+<option value="EUR">EUR 歐元</option>
+<option value="CNY">CNY 人民幣</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] text-washi-800/70 mb-1">外幣單價</label>
+<input type="number" id="item-foreign-price" step="any" placeholder="0" oninput="calculateTWD()" disabled class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm disabled:bg-washi-100 disabled:text-washi-800/40 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+<div>
+<label class="block text-[11px] text-washi-800/70 mb-1">參考匯率</label>
+<input type="number" id="item-rate" step="any" value="1" oninput="calculateTWD()" disabled class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm disabled:bg-washi-100 disabled:text-washi-800/40 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1">台幣總金額 (含運費/代購費) <span class="text-terracotta-500">*</span></label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-washi-800/60 text-xs font-serif">NT$</span>
+<input type="number" id="item-twd-price" required min="0" step="1" placeholder="請輸入最終台幣金額" class="w-full pl-12 pr-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm font-serif font-bold text-washi-900 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+</div>
+</div>
 
-                <!-- 商品照片上傳區 (拍立得相框風格) -->
-                <div>
-                    <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">商品照片 / 截圖留念 (選填)</label>
-                    <div class="flex items-center gap-3">
-                        <label for="item-image-input" class="flex-1 cursor-pointer bg-white border border-dashed border-washi-300 hover:border-matcha-500 hover:bg-matcha-50/40 rounded-xl p-3.5 text-center transition flex flex-col items-center justify-center gap-1">
-                            <i data-lucide="camera" class="w-5 h-5 text-matcha-600 stroke-[1.75]"></i>
-                            <span class="text-xs text-washi-800 font-medium">選擇相片或拍攝實物</span>
-                            <span class="text-[11px] text-washi-800/50">自動最佳化大小，輕巧好保存</span>
-                        </label>
-                        <input type="file" id="item-image-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                        
-                        <!-- 拍立得預覽框 -->
-                        <div id="image-preview-wrapper" class="hidden relative w-20 h-20 p-1 bg-white rounded-xl border border-washi-200 shadow-sm shrink-0">
-                            <img id="image-preview" src="" alt="預覽圖" class="w-full h-full object-cover rounded-lg">
-                            <button type="button" onclick="removeImage()" class="absolute -top-2 -right-2 bg-washi-800 hover:bg-terracotta-500 text-white p-1 rounded-full shadow transition" title="移除照片">
-                                <i data-lucide="x" class="w-3 h-3"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">預計到貨日期 <span class="text-terracotta-500">*</span></label>
+<input type="date" id="item-date" required class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+</div>
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">目前物流狀態</label>
+<select id="item-status" class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
+<option value="ordered">已下單 / 採買中</option>
+<option value="shipping">國際空運 / 海運中</option>
+<option value="domestic">國內超商 / 宅配配送</option>
+<option value="arrived">已到貨 / 順利入手</option>
+</select>
+</div>
+</div>
 
-                <!-- 店家 / 代購賣家 / 買家 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">代購店家 / 買家</label>
-                        <input type="text" id="item-seller" placeholder="例如：日本連線小舖"
-                            class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">購買數量</label>
-                        <input type="number" id="item-qty" value="1" min="1" oninput="calculateTWD()"
-                            class="w-full px-4 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                    </div>
-                </div>
+<div>
+<label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">手帳備註 (款式、尺寸、尾款提醒)</label>
+<textarea id="item-note" rows="2" placeholder="例如：米白色 M 號、已付訂金 500，到貨後再付尾款..." class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40"></textarea>
+</div>
 
-                <!-- 價格與匯率換算區塊 -->
-                <div class="bg-washi-100/70 p-4 rounded-2xl border border-washi-200 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-serif font-bold text-washi-900 flex items-center gap-1.5">
-                            <i data-lucide="calculator" class="w-3.5 h-3.5 text-matcha-600"></i> 金額與外幣換算
-                        </span>
-                        <span class="text-[11px] text-washi-800/60">可選外幣自動換算，或直填台幣</span>
-                    </div>
+<div class="pt-3 flex items-center justify-end gap-2.5 border-t border-washi-200">
+<button type="button" onclick="closeModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-washi-800 hover:bg-washi-200/50 rounded-full transition">取消</button>
+<button type="submit" class="px-6 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition">寫入手帳</button>
+</div>
+</form>
+</div>
+</div>
 
-                    <div class="grid grid-cols-3 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] text-washi-800/70 mb-1">幣別</label>
-                            <select id="item-currency" onchange="handleCurrencyChange()" class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                                <option value="TWD">TWD 台幣</option>
-                                <option value="JPY">JPY 日圓</option>
-                                <option value="KRW">KRW 韓元</option>
-                                <option value="USD">USD 美元</option>
-                                <option value="EUR">EUR 歐元</option>
-                                <option value="CNY">CNY 人民幣</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-washi-800/70 mb-1">外幣單價</label>
-                            <input type="number" id="item-foreign-price" step="any" placeholder="0" oninput="calculateTWD()" disabled
-                                class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm disabled:bg-washi-100 disabled:text-washi-800/40 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] text-washi-800/70 mb-1">參考匯率</label>
-                            <input type="number" id="item-rate" step="any" value="1" oninput="calculateTWD()" disabled
-                                class="w-full px-2.5 py-2 bg-white border border-washi-200 rounded-xl text-xs sm:text-sm disabled:bg-washi-100 disabled:text-washi-800/40 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                        </div>
-                    </div>
+<!-- 刪除確認 -->
+<div id="confirm-modal" class="fixed inset-0 bg-washi-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+<div class="bg-[#FAF8F5] border border-washi-200 rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
+<div class="flex items-center gap-3 text-terracotta-500">
+<div class="w-10 h-10 rounded-full bg-terracotta-50 border border-terracotta-100 flex items-center justify-center shrink-0">
+<i data-lucide="trash-2" class="w-5 h-5"></i>
+</div>
+<h3 class="font-serif font-bold text-lg text-washi-900">刪除這筆紀錄？</h3>
+</div>
+<p class="text-sm text-washi-800/80 leading-relaxed">確定要將這筆買物紀錄從手帳中移除嗎？移除後將無法復原喔。</p>
+<div class="flex justify-end gap-2 pt-2">
+<button onclick="closeConfirmModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-washi-800 hover:bg-washi-200/50 rounded-full transition">保留紀錄</button>
+<button id="confirm-delete-btn" class="px-4 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-terracotta-500 hover:bg-terracotta-600 rounded-full transition">確定移除</button>
+</div>
+</div>
+</div>
 
-                    <div>
-                        <label class="block text-xs font-medium text-washi-800 mb-1">台幣總金額 (含運費/代購費) <span class="text-terracotta-500">*</span></label>
-                        <div class="relative">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-washi-800/60 text-xs font-serif">NT$</span>
-                            <input type="number" id="item-twd-price" required min="0" step="1" placeholder="請輸入最終台幣金額"
-                                class="w-full pl-12 pr-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm font-serif font-bold text-washi-900 focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                        </div>
-                    </div>
-                </div>
+<!-- 相簿燈箱 (可左右切換) -->
+<div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-washi-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
+<div class="relative max-w-xl w-full flex flex-col items-center fade-in" onclick="event.stopPropagation()">
+<button onclick="closeLightbox()" class="self-end mb-2.5 bg-white/15 hover:bg-white/25 text-white p-2 rounded-full transition">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+<div class="bg-[#FAF8F5] p-3 pb-5 rounded-2xl shadow-2xl border border-washi-200 w-full flex flex-col items-center">
+<div class="relative w-full flex items-center justify-center">
+<img id="lightbox-img" src="" alt="商品大圖" class="max-h-[62vh] max-w-full w-auto rounded-xl object-contain bg-white">
+<button id="lightbox-prev" onclick="stepLightbox(-1)" class="absolute left-1.5 top-1/2 -translate-y-1/2 bg-washi-900/55 hover:bg-washi-900/75 text-white p-2 rounded-full transition">
+<i data-lucide="chevron-left" class="w-5 h-5"></i>
+</button>
+<button id="lightbox-next" onclick="stepLightbox(1)" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-washi-900/55 hover:bg-washi-900/75 text-white p-2 rounded-full transition">
+<i data-lucide="chevron-right" class="w-5 h-5"></i>
+</button>
+</div>
+<div id="lightbox-thumbs" class="flex gap-2 mt-3 overflow-x-auto no-scrollbar max-w-full"></div>
+<p id="lightbox-caption" class="font-serif text-washi-900 text-sm font-bold mt-3 text-center tracking-wide"></p>
+<p id="lightbox-counter" class="text-[11px] text-washi-800/60 mt-0.5"></p>
+</div>
+</div>
+</div>
 
-                <!-- 預計到貨日與狀態 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">預計到貨日期 <span class="text-terracotta-500">*</span></label>
-                        <input type="date" id="item-date" required
-                            class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">目前物流狀態</label>
-                        <select id="item-status" class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40">
-                            <option value="ordered">已下單 / 採買中</option>
-                            <option value="shipping">國際空運 / 海運中</option>
-                            <option value="domestic">國內超商 / 宅配配送</option>
-                            <option value="arrived">已到貨 / 順利入手</option>
-                        </select>
-                    </div>
-                </div>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-washi-900/95 text-[#FAF8F5] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 tracking-wide">
+<i data-lucide="sparkles" class="w-4 h-4 text-matcha-100"></i>
+<span id="toast-msg">操作成功</span>
+</div>
 
-                <!-- 備註 -->
-                <div>
-                    <label class="block text-xs font-medium text-washi-800 mb-1.5 tracking-wide">手帳備註 (款式、尺寸、尾款提醒)</label>
-                    <textarea id="item-note" rows="2" placeholder="例如：米白色 M 號、已付訂金 500，到貨後再付尾款..."
-                        class="w-full px-3.5 py-2.5 bg-white border border-washi-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-matcha-500/40"></textarea>
-                </div>
+<script>
+const DEFAULT_RATES = { 'TWD': 1, 'JPY': 0.215, 'KRW': 0.024, 'USD': 32.5, 'EUR': 35.2, 'CNY': 4.5 };
 
-                <!-- 按鈕區 -->
-                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-washi-200">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-washi-800 hover:bg-washi-200/50 rounded-full transition">
-                        取消
-                    </button>
-                    <button type="submit" class="px-6 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-matcha-500 hover:bg-matcha-600 rounded-full shadow-sm transition">
-                        寫入手帳
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
+const STATUS_MAP = {
+  'ordered': { label: '已下單採買', color: 'bg-washi-100 text-washi-800 border-washi-200', icon: 'shopping-bag' },
+  'shipping': { label: '國際運送中', color: 'bg-ochre-50 text-ochre-600 border-ochre-100', icon: 'plane' },
+  'domestic': { label: '國內配送中', color: 'bg-terracotta-50 text-terracotta-600 border-terracotta-100', icon: 'truck' },
+  'arrived': { label: '已順利入手', color: 'bg-matcha-50 text-matcha-600 border-matcha-100', icon: 'check-circle-2' }
+};
 
-    <!-- 自訂確認刪除對話框 -->
-    <div id="confirm-modal" class="fixed inset-0 bg-washi-900/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-[#FAF8F5] border border-washi-200 rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4 fade-in">
-            <div class="flex items-center gap-3 text-terracotta-500">
-                <div class="w-10 h-10 rounded-full bg-terracotta-50 border border-terracotta-100 flex items-center justify-center shrink-0">
-                    <i data-lucide="trash-2" class="w-5 h-5"></i>
-                </div>
-                <h3 class="font-serif font-bold text-lg text-washi-900">刪除這筆紀錄？</h3>
-            </div>
-            <p class="text-sm text-washi-800/80 leading-relaxed">確定要將這筆買物紀錄從手帳中移除嗎？移除後將無法復原喔。</p>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 text-xs sm:text-sm font-medium text-washi-800 hover:bg-washi-200/50 rounded-full transition">保留紀錄</button>
-                <button id="confirm-delete-btn" class="px-4 py-2 text-xs sm:text-sm font-medium text-[#FAF8F5] bg-terracotta-500 hover:bg-terracotta-600 rounded-full transition">確定移除</button>
-            </div>
-        </div>
-    </div>
+const STORAGE_KEY = 'proxy_shopping_items_v1';
+const MAX_IMAGES = 12;
+const NO_GROUP = '__none__';
 
-    <!-- 圖片放大檢視燈箱 (拍立得大圖風格) -->
-    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-washi-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
-        <div class="relative max-w-xl w-full flex flex-col items-center fade-in" onclick="event.stopPropagation()">
-            <button onclick="closeLightbox()" class="self-end mb-2.5 bg-white/15 hover:bg-white/25 text-white p-2 rounded-full transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <div class="bg-[#FAF8F5] p-3 pb-5 rounded-2xl shadow-2xl border border-washi-200">
-                <img id="lightbox-img" src="" alt="商品大圖" class="max-h-[72vh] w-auto rounded-xl object-contain bg-white">
-                <p id="lightbox-caption" class="font-serif text-washi-900 text-sm font-bold mt-3.5 text-center tracking-wide"></p>
-            </div>
-        </div>
-    </div>
+let items = [];
+let currentFilter = 'all';
+let currentGroup = 'all';
+let itemToDeleteId = null;
+let currentImages = [];
+let lightboxImages = [];
+let lightboxIndex = 0;
 
-    <!-- Toast 通知提示 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-washi-900/95 text-[#FAF8F5] px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 tracking-wide">
-        <i data-lucide="sparkles" class="w-4 h-4 text-matcha-100"></i>
-        <span id="toast-msg">操作成功</span>
-    </div>
+window.onload = function() {
+  loadData();
+  document.getElementById('group-chips').addEventListener('click', function(e) {
+    const b = e.target.closest('[data-group]');
+    if (b) setGroup(b.dataset.group);
+  });
+  document.getElementById('group-quick').addEventListener('click', function(e) {
+    const b = e.target.closest('[data-group]');
+    if (b) document.getElementById('item-group').value = b.dataset.group;
+  });
+  // 貼上截圖
+  document.addEventListener('paste', function(e) {
+    if (document.getElementById('item-modal').classList.contains('hidden')) return;
+    const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => f.type.startsWith('image/'));
+    if (files.length) { e.preventDefault(); handleFiles(files); }
+  });
+  // 燈箱：滑動與鍵盤
+  const lb = document.getElementById('lightbox-img');
+  let startX = 0;
+  lb.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById('lightbox-modal').classList.contains('hidden')) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'Escape') closeLightbox();
+  });
+  lucide.createIcons();
+};
 
-    <script>
-        // 預設常見匯率參考
-        const DEFAULT_RATES = {
-            'TWD': 1,
-            'JPY': 0.215,
-            'KRW': 0.024,
-            'USD': 32.5,
-            'EUR': 35.2,
-            'CNY': 4.5
-        };
+function getItemImages(item) {
+  if (Array.isArray(item.images)) return item.images;
+  return item.image ? [item.image] : [];
+}
 
-        // 狀態對照設定 (日系溫潤配色)
-        const STATUS_MAP = {
-            'ordered': { label: '已下單採買', color: 'bg-washi-100 text-washi-800 border-washi-200', icon: 'shopping-bag' },
-            'shipping': { label: '國際運送中', color: 'bg-ochre-50 text-ochre-600 border-ochre-100', icon: 'plane' },
-            'domestic': { label: '國內配送中', color: 'bg-terracotta-50 text-terracotta-600 border-terracotta-100', icon: 'truck' },
-            'arrived': { label: '已順利入手', color: 'bg-matcha-50 text-matcha-600 border-matcha-100', icon: 'check-circle-2' }
-        };
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try { items = JSON.parse(raw); } catch (e) { items = []; }
+    // 舊資料升級：單張照片 -> 多張照片
+    items.forEach(it => {
+      if (!Array.isArray(it.images)) { it.images = it.image ? [it.image] : []; }
+      delete it.image;
+      if (typeof it.group !== 'string') it.group = '';
+    });
+  } else {
+    const today = new Date();
+    const in3Days = new Date(today); in3Days.setDate(today.getDate() + 3);
+    const in12Days = new Date(today); in12Days.setDate(today.getDate() + 12);
+    const past2Days = new Date(today); past2Days.setDate(today.getDate() - 2);
+    items = [
+      { id: 'demo-1', name: '日本中川政七商店 麻質手帕與茶具組', seller: '京都慢活代購社', qty: 1, currency: 'JPY', foreignPrice: 6800, rate: 0.215, twdPrice: 1580, date: formatDateInput(in3Days), status: 'shipping', note: '已付訂金 800，含國際空運費', images: [], group: '', createdAt: Date.now() - 100000 },
+      { id: 'demo-2', name: '韓國聖水洞限定 香氛護手霜禮盒', seller: '首爾選物日常', qty: 2, currency: 'KRW', foreignPrice: 38000, rate: 0.024, twdPrice: 1850, date: formatDateInput(in12Days), status: 'ordered', note: '木質調雪松香氣各一', images: [], group: '', createdAt: Date.now() - 200000 },
+      { id: 'demo-3', name: '東京職人手沖咖啡濾杯 (白瓷款)', seller: '日本器物連線', qty: 1, currency: 'TWD', foreignPrice: 0, rate: 1, twdPrice: 1280, date: formatDateInput(past2Days), status: 'arrived', note: '7-11 門市取貨完成，包裝非常完整', images: [], group: '', createdAt: Date.now() - 300000 }
+    ];
+    saveData();
+  }
+  updateStats();
+  renderItems();
+}
 
-        const STORAGE_KEY = 'proxy_shopping_items_v1';
-        let items = [];
-        let currentFilter = 'all';
-        let itemToDeleteId = null;
-        let currentImageBase64 = '';
+function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    updateStats();
+    return true;
+  } catch (e) {
+    showToast('儲存空間已滿，請刪除部分舊照片或紀錄！');
+    return false;
+  }
+}
 
-        window.onload = function() {
-            loadData();
-            lucide.createIcons();
-        };
+function formatDateInput(dateObj) {
+  const yyyy = dateObj.getFullYear();
+  const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const dd = String(dateObj.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
 
-        function loadData() {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                try {
-                    items = JSON.parse(raw);
-                } catch (e) {
-                    items = [];
-                }
-            } else {
-                // 日系文青風格範例資料
-                const today = new Date();
-                const in3Days = new Date(today); in3Days.setDate(today.getDate() + 3);
-                const in12Days = new Date(today); in12Days.setDate(today.getDate() + 12);
-                const past2Days = new Date(today); past2Days.setDate(today.getDate() - 2);
+function getCountdownBadge(dateStr, status) {
+  if (status === 'arrived') {
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-matcha-50 text-matcha-600 border border-matcha-100">已入手</span>`;
+  }
+  if (!dateStr) return '';
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const target = new Date(dateStr + 'T00:00:00');
+  const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+  if (diffDays < 0) {
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-terracotta-50 text-terracotta-600 border border-terracotta-100">已逾期 ${Math.abs(diffDays)} 天</span>`;
+  } else if (diffDays === 0) {
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-terracotta-500 text-[#FAF8F5]">今日抵達！</span>`;
+  } else if (diffDays <= 3) {
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-ochre-50 text-ochre-600 border border-ochre-100">倒數 ${diffDays} 天</span>`;
+  } else {
+    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-washi-100 text-washi-800 border border-washi-200">還有 ${diffDays} 天</span>`;
+  }
+}
 
-                items = [
-                    {
-                        id: 'demo-1',
-                        name: '日本中川政七商店 麻質手帕與茶具組',
-                        seller: '京都慢活代購社',
-                        qty: 1,
-                        currency: 'JPY',
-                        foreignPrice: 6800,
-                        rate: 0.215,
-                        twdPrice: 1580,
-                        date: formatDateInput(in3Days),
-                        status: 'shipping',
-                        note: '已付訂金 800，含國際空運費',
-                        image: '',
-                        createdAt: Date.now() - 100000
-                    },
-                    {
-                        id: 'demo-2',
-                        name: '韓國聖水洞限定 香氛護手霜禮盒',
-                        seller: '首爾選物日常',
-                        qty: 2,
-                        currency: 'KRW',
-                        foreignPrice: 38000,
-                        rate: 0.024,
-                        twdPrice: 1850,
-                        date: formatDateInput(in12Days),
-                        status: 'ordered',
-                        note: '木質調雪松香氣各一',
-                        image: '',
-                        createdAt: Date.now() - 200000
-                    },
-                    {
-                        id: 'demo-3',
-                        name: '東京職人手沖咖啡濾杯 (白瓷款)',
-                        seller: '日本器物連線',
-                        qty: 1,
-                        currency: 'TWD',
-                        foreignPrice: 0,
-                        rate: 1,
-                        twdPrice: 1280,
-                        date: formatDateInput(past2Days),
-                        status: 'arrived',
-                        note: '7-11 門市取貨完成，包裝非常完整',
-                        image: '',
-                        createdAt: Date.now() - 300000
-                    }
-                ];
-                saveData();
-            }
-            updateStats();
-            renderItems();
+function updateStats() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  let pendingCount = 0, soonCount = 0, pendingAmount = 0, totalAmount = 0;
+  items.forEach(item => {
+    const price = Number(item.twdPrice) || 0;
+    totalAmount += price;
+    if (item.status !== 'arrived') {
+      pendingCount++;
+      pendingAmount += price;
+      if (item.date) {
+        const target = new Date(item.date + 'T00:00:00');
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 7) soonCount++;
+      }
+    }
+  });
+  document.getElementById('stat-pending-count').textContent = pendingCount;
+  document.getElementById('stat-soon-count').textContent = soonCount;
+  document.getElementById('stat-pending-amount').textContent = pendingAmount.toLocaleString();
+  document.getElementById('stat-total-amount').textContent = totalAmount.toLocaleString();
+}
+
+function setFilter(filterType) {
+  currentFilter = filterType;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.classList.remove('bg-white', 'text-washi-900', 'shadow-sm');
+    btn.classList.add('text-washi-800/70');
+  });
+  const activeBtn = document.getElementById(`tab-${filterType}`);
+  activeBtn.classList.add('bg-white', 'text-washi-900', 'shadow-sm');
+  activeBtn.classList.remove('text-washi-800/70');
+  renderItems();
+}
+
+/* ---------- 群組 ---------- */
+function getGroups() {
+  const latest = {};
+  items.forEach(it => {
+    const g = (it.group || '').trim();
+    if (!g) return;
+    latest[g] = Math.max(latest[g] || 0, it.createdAt || 0);
+  });
+  return Object.keys(latest).sort((a, b) => latest[b] - latest[a]);
+}
+
+function setGroup(g) {
+  currentGroup = g;
+  renderItems();
+}
+
+function renderGroupChips() {
+  const section = document.getElementById('group-section');
+  const box = document.getElementById('group-chips');
+  const groups = getGroups();
+  if (groups.length === 0) {
+    section.classList.add('hidden');
+    currentGroup = 'all';
+    return;
+  }
+  if (currentGroup !== 'all' && currentGroup !== NO_GROUP && !groups.includes(currentGroup)) currentGroup = 'all';
+  section.classList.remove('hidden');
+  const noGroupCount = items.filter(i => !(i.group || '').trim()).length;
+  const chip = (value, label, count) => {
+    const active = currentGroup === value;
+    return `<button type="button" data-group="${escapeHTML(value)}" class="shrink-0 px-3.5 py-1.5 text-xs sm:text-sm rounded-full border transition whitespace-nowrap ${active ? 'bg-matcha-500 text-[#FAF8F5] border-matcha-500 shadow-sm' : 'bg-white/90 text-washi-800 border-washi-200 hover:bg-washi-100'}">${escapeHTML(label)} <span class="${active ? 'text-[#FAF8F5]/80' : 'text-washi-800/50'}">${count}</span></button>`;
+  };
+  let html = chip('all', '全部群組', items.length);
+  groups.forEach(g => { html += chip(g, g, items.filter(i => i.group === g).length); });
+  if (noGroupCount > 0) html += chip(NO_GROUP, '未分組', noGroupCount);
+  box.innerHTML = html;
+}
+
+function renderGroupQuick() {
+  const box = document.getElementById('group-quick');
+  const groups = getGroups();
+  box.innerHTML = groups.map(g => `<button type="button" data-group="${escapeHTML(g)}" class="px-2.5 py-1 text-[11px] rounded-full bg-matcha-50 text-matcha-700 border border-matcha-100 hover:bg-matcha-100 transition">${escapeHTML(g)}</button>`).join('');
+}
+
+/* ---------- 清單渲染 ---------- */
+function renderCard(item) {
+  const statusInfo = STATUS_MAP[item.status] || STATUS_MAP['ordered'];
+  const isArrived = item.status === 'arrived';
+  const countdownHTML = getCountdownBadge(item.date, item.status);
+  const imgs = getItemImages(item);
+  const foreignHint = (item.currency && item.currency !== 'TWD' && item.foreignPrice > 0)
+    ? `<span class="text-[11px] text-washi-800/60">(${item.currency} ${Number(item.foreignPrice).toLocaleString()} × ${item.qty})</span>`
+    : (item.qty > 1 ? `<span class="text-[11px] text-washi-800/60">(數量: ${item.qty})</span>` : '');
+
+  return `
+<div class="relative bg-white/95 rounded-2xl border ${isArrived ? 'border-washi-200/70 opacity-85' : 'border-washi-200'} p-5 shadow-[0_3px_12px_rgba(74,68,60,0.04)] hover:shadow-[0_6px_20px_rgba(74,68,60,0.07)] transition flex flex-col justify-between gap-4 fade-in">
+<div class="washi-tape w-16 h-2.5 rounded-xs mx-auto -mt-6 mb-1 border border-washi-300/40"></div>
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${statusInfo.color}">
+<i data-lucide="${statusInfo.icon}" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+${statusInfo.label}
+</span>
+<div class="flex items-center gap-2">${countdownHTML}</div>
+</div>
+<div class="flex items-start gap-4">
+${imgs.length ? `
+<div onclick="openLightbox('${item.id}', 0)" class="w-16 h-16 sm:w-20 sm:h-20 p-1 bg-white rounded-xl border border-washi-200 shadow-xs shrink-0 cursor-zoom-in group relative">
+<img src="${imgs[0]}" alt="${escapeHTML(item.name)}" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-200">
+${imgs.length > 1 ? `<span class="absolute -bottom-1.5 -right-1.5 bg-washi-800 text-[#FAF8F5] text-[10px] leading-none px-1.5 py-1 rounded-full shadow flex items-center gap-0.5"><i data-lucide="images" class="w-2.5 h-2.5"></i>${imgs.length}</span>` : ''}
+</div>` : ''}
+<div class="flex-1 min-w-0">
+<h3 class="font-serif font-bold text-base sm:text-lg text-washi-900 break-words leading-snug ${isArrived ? 'line-through text-washi-800/50' : ''}">${escapeHTML(item.name)}</h3>
+${item.seller ? `<p class="text-xs text-washi-800/70 mt-1.5 flex items-center gap-1.5"><i data-lucide="store" class="w-3.5 h-3.5 text-matcha-600 shrink-0 stroke-[1.75]"></i> <span class="truncate">${escapeHTML(item.seller)}</span></p>` : ''}
+</div>
+</div>
+${item.note ? `
+<div class="bg-washi-50 px-3.5 py-2.5 rounded-xl text-xs text-washi-800 border-l-2 border-matcha-500/60 flex items-start gap-2 leading-relaxed">
+<i data-lucide="bookmark" class="w-3.5 h-3.5 text-matcha-600 shrink-0 mt-0.5 stroke-[1.75]"></i>
+<span>${escapeHTML(item.note)}</span>
+</div>` : ''}
+<div class="pt-3.5 border-t border-dashed border-washi-200 flex items-end justify-between gap-2">
+<div>
+<div class="text-[11px] text-washi-800/60 flex items-center gap-1 mb-0.5">
+<i data-lucide="calendar" class="w-3 h-3 text-matcha-600"></i>
+預計抵達：${item.date || '未設定'}
+</div>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-serif text-lg sm:text-xl font-bold text-washi-900">NT$ ${Number(item.twdPrice).toLocaleString()}</span>
+${foreignHint}
+</div>
+</div>
+<div class="flex items-center gap-1.5">
+${!isArrived ? `
+<button onclick="markAsArrived('${item.id}')" class="p-2 text-matcha-600 bg-matcha-50 hover:bg-matcha-100 rounded-full transition" title="標記為已入手"><i data-lucide="check" class="w-4 h-4"></i></button>
+` : `
+<button onclick="undoArrived('${item.id}')" class="p-2 text-washi-800/60 bg-washi-100 hover:bg-washi-200 rounded-full transition" title="恢復為運送中"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+`}
+<button onclick="openModal('${item.id}')" class="p-2 text-washi-800/70 hover:text-washi-900 hover:bg-washi-100 rounded-full transition" title="編輯"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+<button onclick="promptDelete('${item.id}')" class="p-2 text-washi-800/70 hover:text-terracotta-500 hover:bg-terracotta-50 rounded-full transition" title="移除"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+</div>
+</div>
+</div>`;
+}
+
+function renderItems() {
+  renderGroupChips();
+  const container = document.getElementById('items-container');
+  const emptyState = document.getElementById('empty-state');
+  const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+  const sortBy = document.getElementById('sort-select').value;
+
+  let filtered = items.filter(item => {
+    if (currentFilter === 'pending' && item.status === 'arrived') return false;
+    if (currentFilter === 'arrived' && item.status !== 'arrived') return false;
+    const g = (item.group || '').trim();
+    if (currentGroup === NO_GROUP && g) return false;
+    if (currentGroup !== 'all' && currentGroup !== NO_GROUP && g !== currentGroup) return false;
+    if (searchQuery) {
+      const matchName = item.name.toLowerCase().includes(searchQuery);
+      const matchSeller = (item.seller || '').toLowerCase().includes(searchQuery);
+      const matchNote = (item.note || '').toLowerCase().includes(searchQuery);
+      const matchGroup = g.toLowerCase().includes(searchQuery);
+      return matchName || matchSeller || matchNote || matchGroup;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    if (sortBy === 'date-asc') {
+      if (!a.date) return 1;
+      if (!b.date) return -1;
+      return a.date.localeCompare(b.date);
+    } else if (sortBy === 'date-desc') {
+      if (!a.date) return 1;
+      if (!b.date) return -1;
+      return b.date.localeCompare(a.date);
+    } else if (sortBy === 'price-desc') {
+      return (Number(b.twdPrice) || 0) - (Number(a.twdPrice) || 0);
+    } else {
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    }
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    lucide.createIcons();
+    return;
+  }
+  emptyState.classList.add('hidden');
+
+  const hasGroups = getGroups().length > 0;
+  const gridWrap = cards => `<div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3">${cards}</div>`;
+
+  if (!hasGroups) {
+    container.innerHTML = gridWrap(filtered.map(renderCard).join(''));
+  } else {
+    // 依群組分區
+    const order = [];
+    const map = {};
+    filtered.forEach(it => {
+      const key = (it.group || '').trim();
+      if (!(key in map)) { map[key] = []; order.push(key); }
+      map[key].push(it);
+    });
+    const keys = order.filter(k => k !== '').concat(order.includes('') ? [''] : []);
+    container.innerHTML = keys.map(key => {
+      const list = map[key];
+      const sum = list.reduce((s, it) => s + (Number(it.twdPrice) || 0), 0);
+      const pending = list.filter(it => it.status !== 'arrived').length;
+      const title = key || '未分組';
+      return `
+<div class="space-y-1">
+<div class="flex items-center justify-between gap-3 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<i data-lucide="${key ? 'folder-open' : 'folder'}" class="w-4 h-4 text-matcha-600 shrink-0 stroke-[1.75]"></i>
+<h2 class="font-serif font-bold text-base text-washi-900 truncate">${escapeHTML(title)}</h2>
+<span class="text-xs text-washi-800/60 shrink-0">${list.length} 件${pending ? ` · ${pending} 件未到` : ''}</span>
+</div>
+<span class="text-xs font-serif font-bold text-washi-800/80 shrink-0">NT$ ${sum.toLocaleString()}</span>
+</div>
+${gridWrap(list.map(renderCard).join(''))}
+</div>`;
+    }).join('');
+  }
+  lucide.createIcons();
+}
+
+/* ---------- 新增 / 編輯 ---------- */
+function openModal(id = null) {
+  const modal = document.getElementById('item-modal');
+  const form = document.getElementById('item-form');
+  const title = document.getElementById('modal-title');
+  form.reset();
+  currentImages = [];
+  document.getElementById('item-image-input').value = '';
+  renderGroupQuick();
+
+  if (id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    title.textContent = '編輯買物紀錄';
+    document.getElementById('item-id').value = item.id;
+    document.getElementById('item-name').value = item.name;
+    document.getElementById('item-group').value = item.group || '';
+    document.getElementById('item-seller').value = item.seller || '';
+    document.getElementById('item-qty').value = item.qty || 1;
+    document.getElementById('item-currency').value = item.currency || 'TWD';
+    document.getElementById('item-foreign-price').value = item.foreignPrice || '';
+    document.getElementById('item-rate').value = item.rate || 1;
+    document.getElementById('item-twd-price').value = item.twdPrice;
+    document.getElementById('item-date').value = item.date || '';
+    document.getElementById('item-status').value = item.status || 'ordered';
+    document.getElementById('item-note').value = item.note || '';
+    currentImages = getItemImages(item).slice();
+  } else {
+    title.textContent = '新增買物紀錄';
+    document.getElementById('item-id').value = '';
+    document.getElementById('item-currency').value = 'TWD';
+    if (currentGroup !== 'all' && currentGroup !== NO_GROUP) {
+      document.getElementById('item-group').value = currentGroup;
+    }
+    const defaultDate = new Date();
+    defaultDate.setDate(defaultDate.getDate() + 7);
+    document.getElementById('item-date').value = formatDateInput(defaultDate);
+  }
+  renderImagePreviews();
+  toggleForeignInputs();
+  modal.classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('item-modal').classList.add('hidden');
+}
+
+/* ---------- 多張照片 ---------- */
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = function() {
+        const MAX = 560;
+        let width = img.width, height = img.height;
+        if (width > height) {
+          if (width > MAX) { height *= MAX / width; width = MAX; }
+        } else {
+          if (height > MAX) { width *= MAX / height; height = MAX; }
         }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.65));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
-        function saveData() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-                updateStats();
-            } catch (e) {
-                showToast('儲存空間已滿，建議刪除部分舊紀錄或減少照片數量！');
-            }
-        }
+async function handleFiles(files) {
+  let skipped = false;
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    if (currentImages.length >= MAX_IMAGES) { skipped = true; break; }
+    try {
+      currentImages.push(await compressImage(file));
+    } catch (e) {
+      showToast('有一張照片讀取失敗，已略過');
+    }
+  }
+  renderImagePreviews();
+  if (skipped) showToast(`每筆紀錄最多 ${MAX_IMAGES} 張照片`);
+}
 
-        function formatDateInput(dateObj) {
-            const yyyy = dateObj.getFullYear();
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            return `${yyyy}-${mm}-${dd}`;
-        }
+function handleImageUpload(event) {
+  const files = Array.from(event.target.files || []);
+  event.target.value = '';
+  if (files.length) handleFiles(files);
+}
 
-        function getCountdownBadge(dateStr, status) {
-            if (status === 'arrived') {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-matcha-50 text-matcha-600 border border-matcha-100">已入手</span>`;
-            }
-            if (!dateStr) return '';
+function renderImagePreviews() {
+  const box = document.getElementById('image-previews');
+  box.innerHTML = currentImages.map((src, i) => `
+<div class="relative w-20 h-20 p-1 bg-white rounded-xl border border-washi-200 shadow-sm shrink-0">
+<img src="${src}" alt="預覽圖 ${i + 1}" class="w-full h-full object-cover rounded-lg">
+<button type="button" onclick="removeImage(${i})" class="absolute -top-2 -right-2 bg-washi-800 hover:bg-terracotta-500 text-white p-1 rounded-full shadow transition" title="移除照片">
+<i data-lucide="x" class="w-3 h-3"></i>
+</button>
+</div>`).join('');
+  document.getElementById('image-count').textContent = currentImages.length ? `已選 ${currentImages.length} / ${MAX_IMAGES} 張` : '';
+  lucide.createIcons();
+}
 
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const target = new Date(dateStr + 'T00:00:00');
-            const diffTime = target - today;
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+function removeImage(index) {
+  currentImages.splice(index, 1);
+  renderImagePreviews();
+}
 
-            if (diffDays < 0) {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-terracotta-50 text-terracotta-600 border border-terracotta-100">已逾期 ${Math.abs(diffDays)} 天</span>`;
-            } else if (diffDays === 0) {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-terracotta-500 text-[#FAF8F5]">今日抵達！</span>`;
-            } else if (diffDays <= 3) {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-ochre-50 text-ochre-600 border border-ochre-100">倒數 ${diffDays} 天</span>`;
-            } else {
-                return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-washi-100 text-washi-800 border border-washi-200">還有 ${diffDays} 天</span>`;
-            }
-        }
+/* ---------- 燈箱 ---------- */
+function openLightbox(id, index = 0) {
+  const item = items.find(i => i.id === id);
+  if (!item) return;
+  const imgs = getItemImages(item);
+  if (!imgs.length) return;
+  lightboxImages = imgs;
+  lightboxIndex = Math.min(index, imgs.length - 1);
+  document.getElementById('lightbox-caption').textContent = item.name;
+  updateLightbox();
+  document.getElementById('lightbox-modal').classList.remove('hidden');
+}
 
-        function updateStats() {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
+function updateLightbox() {
+  const n = lightboxImages.length;
+  document.getElementById('lightbox-img').src = lightboxImages[lightboxIndex];
+  document.getElementById('lightbox-prev').classList.toggle('hidden', n < 2);
+  document.getElementById('lightbox-next').classList.toggle('hidden', n < 2);
+  document.getElementById('lightbox-counter').textContent = n > 1 ? `${lightboxIndex + 1} / ${n}` : '';
+  const thumbs = document.getElementById('lightbox-thumbs');
+  thumbs.classList.toggle('hidden', n < 2);
+  thumbs.innerHTML = n < 2 ? '' : lightboxImages.map((src, i) => `
+<img src="${src}" onclick="goLightbox(${i})" class="w-12 h-12 object-cover rounded-lg shrink-0 cursor-pointer border-2 ${i === lightboxIndex ? 'border-matcha-500' : 'border-transparent opacity-60'}">`).join('');
+  lucide.createIcons();
+}
 
-            let pendingCount = 0;
-            let soonCount = 0;
-            let pendingAmount = 0;
-            let totalAmount = 0;
+function stepLightbox(delta) {
+  const n = lightboxImages.length;
+  if (n < 2) return;
+  lightboxIndex = (lightboxIndex + delta + n) % n;
+  updateLightbox();
+}
 
-            items.forEach(item => {
-                const price = Number(item.twdPrice) || 0;
-                totalAmount += price;
+function goLightbox(i) {
+  lightboxIndex = i;
+  updateLightbox();
+}
 
-                if (item.status !== 'arrived') {
-                    pendingCount++;
-                    pendingAmount += price;
+function closeLightbox() {
+  document.getElementById('lightbox-modal').classList.add('hidden');
+}
 
-                    if (item.date) {
-                        const target = new Date(item.date + 'T00:00:00');
-                        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-                        if (diffDays <= 7) {
-                            soonCount++;
-                        }
-                    }
-                }
-            });
+/* ---------- 匯率與儲存 ---------- */
+function handleCurrencyChange() {
+  const currency = document.getElementById('item-currency').value;
+  document.getElementById('item-rate').value = DEFAULT_RATES[currency] || 1;
+  toggleForeignInputs();
+  calculateTWD();
+}
 
-            document.getElementById('stat-pending-count').textContent = pendingCount;
-            document.getElementById('stat-soon-count').textContent = soonCount;
-            document.getElementById('stat-pending-amount').textContent = pendingAmount.toLocaleString();
-            document.getElementById('stat-total-amount').textContent = totalAmount.toLocaleString();
-        }
+function toggleForeignInputs() {
+  const currency = document.getElementById('item-currency').value;
+  const isTWD = currency === 'TWD';
+  document.getElementById('item-foreign-price').disabled = isTWD;
+  document.getElementById('item-rate').disabled = isTWD;
+  if (isTWD) document.getElementById('item-foreign-price').value = '';
+}
 
-        function setFilter(filterType) {
-            currentFilter = filterType;
-            document.querySelectorAll('.filter-tab').forEach(btn => {
-                btn.classList.remove('bg-white', 'text-washi-900', 'shadow-sm');
-                btn.classList.add('text-washi-800/70');
-            });
-            const activeBtn = document.getElementById(`tab-${filterType}`);
-            activeBtn.classList.add('bg-white', 'text-washi-900', 'shadow-sm');
-            activeBtn.classList.remove('text-washi-800/70');
+function calculateTWD() {
+  const currency = document.getElementById('item-currency').value;
+  if (currency === 'TWD') return;
+  const foreignPrice = parseFloat(document.getElementById('item-foreign-price').value) || 0;
+  const rate = parseFloat(document.getElementById('item-rate').value) || 1;
+  const qty = parseInt(document.getElementById('item-qty').value) || 1;
+  if (foreignPrice > 0) {
+    document.getElementById('item-twd-price').value = Math.round(foreignPrice * rate * qty);
+  }
+}
 
-            renderItems();
-        }
+function saveItem(event) {
+  event.preventDefault();
+  const id = document.getElementById('item-id').value;
+  const itemData = {
+    id: id || 'item-' + Date.now(),
+    name: document.getElementById('item-name').value.trim(),
+    group: document.getElementById('item-group').value.trim(),
+    seller: document.getElementById('item-seller').value.trim(),
+    qty: parseInt(document.getElementById('item-qty').value) || 1,
+    currency: document.getElementById('item-currency').value,
+    foreignPrice: parseFloat(document.getElementById('item-foreign-price').value) || 0,
+    rate: parseFloat(document.getElementById('item-rate').value) || 1,
+    twdPrice: parseFloat(document.getElementById('item-twd-price').value) || 0,
+    date: document.getElementById('item-date').value,
+    status: document.getElementById('item-status').value,
+    note: document.getElementById('item-note').value.trim(),
+    images: currentImages.slice(),
+    createdAt: id ? (items.find(i => i.id === id)?.createdAt || Date.now()) : Date.now()
+  };
 
-        function renderItems() {
-            const container = document.getElementById('items-container');
-            const emptyState = document.getElementById('empty-state');
-            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
-            const sortBy = document.getElementById('sort-select').value;
+  const backup = items.slice();
+  if (id) {
+    const index = items.findIndex(i => i.id === id);
+    if (index !== -1) items[index] = itemData;
+  } else {
+    items.unshift(itemData);
+  }
+  if (!saveData()) {
+    items = backup;
+    return;
+  }
+  showToast(id ? '手帳紀錄已更新' : '已寫入新的買物紀錄');
+  renderItems();
+  closeModal();
+}
 
-            let filtered = items.filter(item => {
-                if (currentFilter === 'pending' && item.status === 'arrived') return false;
-                if (currentFilter === 'arrived' && item.status !== 'arrived') return false;
+function markAsArrived(id) {
+  const item = items.find(i => i.id === id);
+  if (item) {
+    item.status = 'arrived';
+    saveData();
+    renderItems();
+    showToast(`「${item.name}」已標記為順利入手`);
+  }
+}
 
-                if (searchQuery) {
-                    const matchName = item.name.toLowerCase().includes(searchQuery);
-                    const matchSeller = (item.seller || '').toLowerCase().includes(searchQuery);
-                    const matchNote = (item.note || '').toLowerCase().includes(searchQuery);
-                    return matchName || matchSeller || matchNote;
-                }
-                return true;
-            });
+function undoArrived(id) {
+  const item = items.find(i => i.id === id);
+  if (item) {
+    item.status = 'shipping';
+    saveData();
+    renderItems();
+    showToast('已恢復為運送途中狀態');
+  }
+}
 
-            filtered.sort((a, b) => {
-                if (sortBy === 'date-asc') {
-                    if (!a.date) return 1;
-                    if (!b.date) return -1;
-                    return a.date.localeCompare(b.date);
-                } else if (sortBy === 'date-desc') {
-                    if (!a.date) return 1;
-                    if (!b.date) return -1;
-                    return b.date.localeCompare(a.date);
-                } else if (sortBy === 'price-desc') {
-                    return (Number(b.twdPrice) || 0) - (Number(a.twdPrice) || 0);
-                } else {
-                    return (b.createdAt || 0) - (a.createdAt || 0);
-                }
-            });
+function promptDelete(id) {
+  itemToDeleteId = id;
+  document.getElementById('confirm-modal').classList.remove('hidden');
+  document.getElementById('confirm-delete-btn').onclick = function() {
+    if (itemToDeleteId) {
+      items = items.filter(i => i.id !== itemToDeleteId);
+      saveData();
+      renderItems();
+      showToast('已移除該筆紀錄');
+    }
+    closeConfirmModal();
+  };
+}
 
-            if (filtered.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                lucide.createIcons();
-                return;
-            }
+function closeConfirmModal() {
+  itemToDeleteId = null;
+  document.getElementById('confirm-modal').classList.add('hidden');
+}
 
-            emptyState.classList.add('hidden');
-            container.innerHTML = filtered.map(item => {
-                const statusInfo = STATUS_MAP[item.status] || STATUS_MAP['ordered'];
-                const isArrived = item.status === 'arrived';
-                const countdownHTML = getCountdownBadge(item.date, item.status);
-                
-                const foreignHint = (item.currency && item.currency !== 'TWD' && item.foreignPrice > 0)
-                    ? `<span class="text-[11px] text-washi-800/60">(${item.currency} ${Number(item.foreignPrice).toLocaleString()} × ${item.qty})</span>`
-                    : (item.qty > 1 ? `<span class="text-[11px] text-washi-800/60">(數量: ${item.qty})</span>` : '');
+function exportToCSV() {
+  if (items.length === 0) {
+    showToast('目前手帳裡沒有資料可以匯出喔');
+    return;
+  }
+  const headers = ['群組', '商品名稱', '代購店家/買家', '數量', '幣別', '外幣單價', '匯率', '台幣總金額', '預計到貨日', '狀態', '備註'];
+  const q = s => `"${(s || '').replace(/"/g, '""')}"`;
+  const rows = items.map(item => [
+    q(item.group),
+    q(item.name),
+    q(item.seller),
+    item.qty || 1,
+    item.currency || 'TWD',
+    item.foreignPrice || 0,
+    item.rate || 1,
+    item.twdPrice || 0,
+    item.date || '',
+    STATUS_MAP[item.status]?.label || item.status,
+    q(item.note)
+  ]);
+  const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.setAttribute('href', url);
+  link.setAttribute('download', `買物手帳紀錄_${formatDateInput(new Date())}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast('已為您匯出 CSV 清單');
+}
 
-                return `
-                    <div class="relative bg-white/95 rounded-2xl border ${isArrived ? 'border-washi-200/70 opacity-85' : 'border-washi-200'} p-5 shadow-[0_3px_12px_rgba(74,68,60,0.04)] hover:shadow-[0_6px_20px_rgba(74,68,60,0.07)] transition flex flex-col justify-between gap-4 fade-in">
-                        <!-- 頂部紙膠帶裝飾條 -->
-                        <div class="washi-tape w-16 h-2.5 rounded-xs mx-auto -mt-6 mb-1 border border-washi-300/40"></div>
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.remove('opacity-0');
+  setTimeout(() => { toast.classList.add('opacity-0'); }, 2600);
+}
 
-                        <!-- 頂部：狀態標籤與倒數 -->
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${statusInfo.color}">
-                                <i data-lucide="${statusInfo.icon}" class="w-3.5 h-3.5 stroke-[1.75]"></i>
-                                ${statusInfo.label}
-                            </span>
-                            <div class="flex items-center gap-2">
-                                ${countdownHTML}
-                            </div>
-                        </div>
-
-                        <!-- 中間：拍立得縮圖與名稱/店家 -->
-                        <div class="flex items-start gap-4">
-                            ${item.image ? `
-                                <div onclick="openLightbox('${item.id}')" class="w-16 h-16 sm:w-20 sm:h-20 p-1 bg-white rounded-xl border border-washi-200 shadow-xs shrink-0 cursor-zoom-in group relative">
-                                    <img src="${item.image}" alt="${escapeHTML(item.name)}" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-200">
-                                    <div class="absolute inset-1 rounded-lg bg-washi-900/0 group-hover:bg-washi-900/15 transition flex items-center justify-center">
-                                        <i data-lucide="zoom-in" class="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition drop-shadow"></i>
-                                    </div>
-                                </div>
-                            ` : ''}
-                            <div class="flex-1 min-w-0">
-                                <h3 class="font-serif font-bold text-base sm:text-lg text-washi-900 break-words leading-snug ${isArrived ? 'line-through text-washi-800/50' : ''}">${escapeHTML(item.name)}</h3>
-                                ${item.seller ? `<p class="text-xs text-washi-800/70 mt-1.5 flex items-center gap-1.5"><i data-lucide="store" class="w-3.5 h-3.5 text-matcha-600 shrink-0 stroke-[1.75]"></i> <span class="truncate">${escapeHTML(item.seller)}</span></p>` : ''}
-                            </div>
-                        </div>
-
-                        <!-- 手帳筆記備註區塊 -->
-                        ${item.note ? `
-                            <div class="bg-washi-50 px-3.5 py-2.5 rounded-xl text-xs text-washi-800 border-l-2 border-matcha-500/60 flex items-start gap-2 leading-relaxed">
-                                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-matcha-600 shrink-0 mt-0.5 stroke-[1.75]"></i>
-                                <span>${escapeHTML(item.note)}</span>
-                            </div>
-                        ` : ''}
-
-                        <!-- 底部：價格、預計到貨日與操作按鈕 -->
-                        <div class="pt-3.5 border-t border-dashed border-washi-200 flex items-end justify-between gap-2">
-                            <div>
-                                <div class="text-[11px] text-washi-800/60 flex items-center gap-1 mb-0.5">
-                                    <i data-lucide="calendar" class="w-3 h-3 text-matcha-600"></i>
-                                    預計抵達：${item.date || '未設定'}
-                                </div>
-                                <div class="flex items-baseline gap-1.5 flex-wrap">
-                                    <span class="font-serif text-lg sm:text-xl font-bold text-washi-900">NT$ ${Number(item.twdPrice).toLocaleString()}</span>
-                                    ${foreignHint}
-                                </div>
-                            </div>
-
-                            <!-- 操作按鈕 -->
-                            <div class="flex items-center gap-1.5">
-                                ${!isArrived ? `
-                                    <button onclick="markAsArrived('${item.id}')" class="p-2 text-matcha-600 bg-matcha-50 hover:bg-matcha-100 rounded-full transition" title="標記為已入手">
-                                        <i data-lucide="check" class="w-4 h-4"></i>
-                                    </button>
-                                ` : `
-                                    <button onclick="undoArrived('${item.id}')" class="p-2 text-washi-800/60 bg-washi-100 hover:bg-washi-200 rounded-full transition" title="恢復為運送中">
-                                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                                    </button>
-                                `}
-                                <button onclick="openModal('${item.id}')" class="p-2 text-washi-800/70 hover:text-washi-900 hover:bg-washi-100 rounded-full transition" title="編輯">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button onclick="promptDelete('${item.id}')" class="p-2 text-washi-800/70 hover:text-terracotta-500 hover:bg-terracotta-50 rounded-full transition" title="移除">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        function openModal(id = null) {
-            const modal = document.getElementById('item-modal');
-            const form = document.getElementById('item-form');
-            const title = document.getElementById('modal-title');
-            
-            form.reset();
-            removeImage();
-            
-            if (id) {
-                const item = items.find(i => i.id === id);
-                if (!item) return;
-                title.textContent = '編輯買物紀錄';
-                document.getElementById('item-id').value = item.id;
-                document.getElementById('item-name').value = item.name;
-                document.getElementById('item-seller').value = item.seller || '';
-                document.getElementById('item-qty').value = item.qty || 1;
-                document.getElementById('item-currency').value = item.currency || 'TWD';
-                document.getElementById('item-foreign-price').value = item.foreignPrice || '';
-                document.getElementById('item-rate').value = item.rate || 1;
-                document.getElementById('item-twd-price').value = item.twdPrice;
-                document.getElementById('item-date').value = item.date || '';
-                document.getElementById('item-status').value = item.status || 'ordered';
-                document.getElementById('item-note').value = item.note || '';
-
-                if (item.image) {
-                    currentImageBase64 = item.image;
-                    document.getElementById('image-preview').src = item.image;
-                    document.getElementById('image-preview-wrapper').classList.remove('hidden');
-                }
-            } else {
-                title.textContent = '新增買物紀錄';
-                document.getElementById('item-id').value = '';
-                document.getElementById('item-currency').value = 'TWD';
-                const defaultDate = new Date();
-                defaultDate.setDate(defaultDate.getDate() + 7);
-                document.getElementById('item-date').value = formatDateInput(defaultDate);
-            }
-
-            toggleForeignInputs();
-            modal.classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('item-modal').classList.add('hidden');
-        }
-
-        function handleImageUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showToast('請選擇圖片格式的檔案喔！');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const MAX_WIDTH = 600;
-                    const MAX_HEIGHT = 600;
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height) {
-                        if (width > MAX_WIDTH) {
-                            height *= MAX_WIDTH / width;
-                            width = MAX_WIDTH;
-                        }
-                    } else {
-                        if (height > MAX_HEIGHT) {
-                            width *= MAX_HEIGHT / height;
-                            height = MAX_HEIGHT;
-                        }
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    currentImageBase64 = canvas.toDataURL('image/jpeg', 0.7);
-                    document.getElementById('image-preview').src = currentImageBase64;
-                    document.getElementById('image-preview-wrapper').classList.remove('hidden');
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function removeImage() {
-            currentImageBase64 = '';
-            document.getElementById('item-image-input').value = '';
-            document.getElementById('image-preview').src = '';
-            document.getElementById('image-preview-wrapper').classList.add('hidden');
-        }
-
-        function openLightbox(id) {
-            const item = items.find(i => i.id === id);
-            if (!item || !item.image) return;
-            document.getElementById('lightbox-img').src = item.image;
-            document.getElementById('lightbox-caption').textContent = item.name;
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.add('hidden');
-        }
-
-        function handleCurrencyChange() {
-            const currency = document.getElementById('item-currency').value;
-            const rateInput = document.getElementById('item-rate');
-            rateInput.value = DEFAULT_RATES[currency] || 1;
-            toggleForeignInputs();
-            calculateTWD();
-        }
-
-        function toggleForeignInputs() {
-            const currency = document.getElementById('item-currency').value;
-            const isTWD = currency === 'TWD';
-            document.getElementById('item-foreign-price').disabled = isTWD;
-            document.getElementById('item-rate').disabled = isTWD;
-            if (isTWD) {
-                document.getElementById('item-foreign-price').value = '';
-            }
-        }
-
-        function calculateTWD() {
-            const currency = document.getElementById('item-currency').value;
-            if (currency === 'TWD') return;
-
-            const foreignPrice = parseFloat(document.getElementById('item-foreign-price').value) || 0;
-            const rate = parseFloat(document.getElementById('item-rate').value) || 1;
-            const qty = parseInt(document.getElementById('item-qty').value) || 1;
-
-            if (foreignPrice > 0) {
-                const calculated = Math.round(foreignPrice * rate * qty);
-                document.getElementById('item-twd-price').value = calculated;
-            }
-        }
-
-        function saveItem(event) {
-            event.preventDefault();
-            const id = document.getElementById('item-id').value;
-            const itemData = {
-                id: id || 'item-' + Date.now(),
-                name: document.getElementById('item-name').value.trim(),
-                seller: document.getElementById('item-seller').value.trim(),
-                qty: parseInt(document.getElementById('item-qty').value) || 1,
-                currency: document.getElementById('item-currency').value,
-                foreignPrice: parseFloat(document.getElementById('item-foreign-price').value) || 0,
-                rate: parseFloat(document.getElementById('item-rate').value) || 1,
-                twdPrice: parseFloat(document.getElementById('item-twd-price').value) || 0,
-                date: document.getElementById('item-date').value,
-                status: document.getElementById('item-status').value,
-                note: document.getElementById('item-note').value.trim(),
-                image: currentImageBase64,
-                createdAt: id ? (items.find(i => i.id === id)?.createdAt || Date.now()) : Date.now()
-            };
-
-            if (id) {
-                const index = items.findIndex(i => i.id === id);
-                if (index !== -1) items[index] = itemData;
-                showToast('手帳紀錄已更新');
-            } else {
-                items.unshift(itemData);
-                showToast('已寫入新的買物紀錄');
-            }
-
-            saveData();
-            renderItems();
-            closeModal();
-        }
-
-        function markAsArrived(id) {
-            const item = items.find(i => i.id === id);
-            if (item) {
-                item.status = 'arrived';
-                saveData();
-                renderItems();
-                showToast(`「${item.name}」已標記為順利入手`);
-            }
-        }
-
-        function undoArrived(id) {
-            const item = items.find(i => i.id === id);
-            if (item) {
-                item.status = 'shipping';
-                saveData();
-                renderItems();
-                showToast('已恢復為運送途中狀態');
-            }
-        }
-
-        function promptDelete(id) {
-            itemToDeleteId = id;
-            document.getElementById('confirm-modal').classList.remove('hidden');
-            document.getElementById('confirm-delete-btn').onclick = function() {
-                if (itemToDeleteId) {
-                    items = items.filter(i => i.id !== itemToDeleteId);
-                    saveData();
-                    renderItems();
-                    showToast('已移除該筆紀錄');
-                }
-                closeConfirmModal();
-            };
-        }
-
-        function closeConfirmModal() {
-            itemToDeleteId = null;
-            document.getElementById('confirm-modal').classList.add('hidden');
-        }
-
-        function exportToCSV() {
-            if (items.length === 0) {
-                showToast('目前手帳裡沒有資料可以匯出喔');
-                return;
-            }
-
-            const headers = ['商品名稱', '代購店家/買家', '數量', '幣別', '外幣單價', '匯率', '台幣總金額', '預計到貨日', '狀態', '備註'];
-            const rows = items.map(item => [
-                `"${(item.name || '').replace(/"/g, '""')}"`,
-                `"${(item.seller || '').replace(/"/g, '""')}"`,
-                item.qty || 1,
-                item.currency || 'TWD',
-                item.foreignPrice || 0,
-                item.rate || 1,
-                item.twdPrice || 0,
-                item.date || '',
-                STATUS_MAP[item.status]?.label || item.status,
-                `"${(item.note || '').replace(/"/g, '""')}"`
-            ]);
-
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.setAttribute('href', url);
-            link.setAttribute('download', `買物手帳紀錄_${formatDateInput(new Date())}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('已為您匯出 CSV 清單');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('opacity-0');
-            setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 2600);
-        }
-
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-    </script>
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+</script>
 </body>
 </html>
